@@ -4,50 +4,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern Calculator</title>
+<title>Nexus Calculator</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
 }
 
 body {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #141e30, #243b55);
-}
-
-.calculator {
-    width: 340px;
-    padding: 25px;
-    border-radius: 25px;
-    background: #1c1c2b;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-}
-
-h2 {
+    background:
+        radial-gradient(circle at top left, #243b70, transparent 45%),
+        linear-gradient(135deg, #090d19, #151b2d);
+    padding: 20px;
     color: white;
-    text-align: center;
-    margin-bottom: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 390px;
+    padding: 25px;
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+    background: #171d2dcc;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 70px #0008;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.header span {
+    color: #8b9bbd;
+    font-size: 12px;
 }
 
 .display {
-    width: 100%;
-    height: 80px;
+    background: #0d1220;
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 115px;
     margin-bottom: 20px;
-    padding: 15px;
-    border: none;
-    border-radius: 12px;
-    background: #10101a;
-    color: #00ffcc;
-    font-size: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     text-align: right;
-    outline: none;
+    overflow: hidden;
+}
+
+.previous {
+    color: #8190ad;
+    font-size: 15px;
+    min-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+.current {
+    color: #fff;
+    font-size: 35px;
+    font-weight: 600;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
 }
 
 .buttons {
@@ -57,167 +89,242 @@ h2 {
 }
 
 button {
-    height: 60px;
-    border: none;
-    border-radius: 12px;
-    background: #303044;
+    height: 62px;
+    border: 1px solid #ffffff0a;
+    border-radius: 15px;
+    background: #252e43;
     color: white;
-    font-size: 21px;
+    font-size: 20px;
     cursor: pointer;
     transition: 0.2s;
 }
 
 button:hover {
-    background: #454560;
-    transform: scale(1.04);
+    background: #374663;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.94);
+}
+
+.action {
+    background: #34415e;
+    color: #8bb8ff;
 }
 
 .operator {
-    background: #ff9500;
-}
-
-.operator:hover {
-    background: #e68600;
-}
-
-.clear {
-    background: #e74c3c;
+    background: #263c62;
+    color: #65a5ff;
 }
 
 .equal {
-    background: #00b894;
+    background: linear-gradient(135deg, #3478ff, #7959ef);
+    color: white;
     grid-row: span 2;
-    height: 132px;
+    height: auto;
 }
 
 .zero {
     grid-column: span 2;
+}
+
+.footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #71809e;
+    font-size: 11px;
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 17px;
+    }
+    button {
+        height: 56px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="calculator">
-    <h2>Calculator</h2>
+<div class="container">
 
-    <input type="text" class="display"
-           id="display" value="0" readonly>
+    <div class="header">
+        <h2>◈ NEXUS</h2>
+        <span>SMART CALCULATOR</span>
+    </div>
+
+    <div class="display">
+        <div class="previous" id="previous"></div>
+        <div class="current" id="current">0</div>
+    </div>
 
     <div class="buttons">
-        <button class="clear" onclick="clearDisplay()">AC</button>
-        <button onclick="deleteLast()">DEL</button>
-        <button onclick="percentage()">%</button>
-        <button class="operator" onclick="append('/')">÷</button>
 
-        <button onclick="append('7')">7</button>
-        <button onclick="append('8')">8</button>
-        <button onclick="append('9')">9</button>
-        <button class="operator" onclick="append('*')">×</button>
+        <button class="action" onclick="clearAll()">AC</button>
+        <button class="action" onclick="deleteLast()">DEL</button>
+        <button class="action" onclick="percent()">%</button>
+        <button class="operator" onclick="chooseOperator('/')">÷</button>
 
-        <button onclick="append('4')">4</button>
-        <button onclick="append('5')">5</button>
-        <button onclick="append('6')">6</button>
-        <button class="operator" onclick="append('-')">−</button>
+        <button onclick="number('7')">7</button>
+        <button onclick="number('8')">8</button>
+        <button onclick="number('9')">9</button>
+        <button class="operator" onclick="chooseOperator('*')">×</button>
 
-        <button onclick="append('1')">1</button>
-        <button onclick="append('2')">2</button>
-        <button onclick="append('3')">3</button>
-        <button class="operator" onclick="append('+')">+</button>
+        <button onclick="number('4')">4</button>
+        <button onclick="number('5')">5</button>
+        <button onclick="number('6')">6</button>
+        <button class="operator" onclick="chooseOperator('-')">−</button>
 
-        <button class="zero" onclick="append('0')">0</button>
-        <button onclick="append('.')">.</button>
+        <button onclick="number('1')">1</button>
+        <button onclick="number('2')">2</button>
+        <button onclick="number('3')">3</button>
+        <button class="operator" onclick="chooseOperator('+')">+</button>
+
+        <button class="zero" onclick="number('0')">0</button>
+        <button onclick="decimal()">.</button>
         <button class="equal" onclick="calculate()">=</button>
+
     </div>
+
+    <div class="footer">
+        <span>PRECISION CALCULATOR</span>
+        <span>POWERED BY JAVASCRIPT</span>
+    </div>
+
 </div>
 
 <script>
-const display = document.getElementById("display");
-let expression = "";
+const current = document.getElementById("current");
+const previous = document.getElementById("previous");
 
-function updateDisplay() {
-    display.value = expression || "0";
+let firstNumber = null;
+let operator = null;
+let shouldReset = false;
+
+function update() {
+    current.textContent = current.textContent || "0";
 }
 
-function append(value) {
-    if (expression === "Error") expression = "";
+function number(value) {
+    if (shouldReset || current.textContent === "Error") {
+        current.textContent = value;
+        shouldReset = false;
+    } else if (current.textContent.length < 15) {
+        current.textContent =
+            current.textContent === "0"
+            ? value
+            : current.textContent + value;
+    }
+}
 
-    if ("+-*/".includes(value)) {
-        if (!expression && value !== "-") return;
-
-        if (/[+\-*/]$/.test(expression)) {
-            expression = expression.slice(0, -1);
-        }
+function decimal() {
+    if (shouldReset) {
+        current.textContent = "0";
+        shouldReset = false;
     }
 
-    if (value === ".") {
-        const currentNumber = expression.split(/[+\-*/]/).pop();
-        if (currentNumber.includes(".")) return;
-        if (!currentNumber) expression += "0";
+    if (!current.textContent.includes(".")) {
+        current.textContent += ".";
+    }
+}
+
+function chooseOperator(op) {
+    const value = Number(current.textContent);
+
+    if (operator && !shouldReset) {
+        calculate();
     }
 
-    expression += value;
-    updateDisplay();
-}
-
-function clearDisplay() {
-    expression = "";
-    updateDisplay();
-}
-
-function deleteLast() {
-    expression = expression.slice(0, -1);
-    updateDisplay();
+    firstNumber = Number(current.textContent);
+    operator = op;
+    previous.textContent = firstNumber + " " + op;
+    shouldReset = true;
 }
 
 function calculate() {
-    try {
-        if (!expression || !/^[0-9+\-*/.() ]+$/.test(expression)) {
-            return;
-        }
+    if (operator === null || firstNumber === null) return;
 
-        if (/[+\-*/.]$/.test(expression)) return;
+    const secondNumber = Number(current.textContent);
+    let result;
 
-        const result = Function(
-            '"use strict"; return (' + expression + ')'
-        )();
-
-        expression = Number.isFinite(result)
-            ? String(Number(result.toPrecision(12)))
-            : "Error";
-
-    } catch {
-        expression = "Error";
+    switch (operator) {
+        case "+":
+            result = firstNumber + secondNumber;
+            break;
+        case "-":
+            result = firstNumber - secondNumber;
+            break;
+        case "*":
+            result = firstNumber * secondNumber;
+            break;
+        case "/":
+            result = secondNumber === 0
+                ? NaN
+                : firstNumber / secondNumber;
+            break;
     }
 
-    updateDisplay();
+    previous.textContent =
+        firstNumber + " " + operator + " " + secondNumber + " =";
+
+    current.textContent = Number.isFinite(result)
+        ? String(Number(result.toPrecision(12)))
+        : "Error";
+
+    firstNumber = null;
+    operator = null;
+    shouldReset = true;
 }
 
-function percentage() {
-    try {
-        if (!expression || !/^-?\d+(\.\d+)?$/.test(expression)) return;
+function clearAll() {
+    current.textContent = "0";
+    previous.textContent = "";
+    firstNumber = null;
+    operator = null;
+    shouldReset = false;
+}
 
-        expression = String(Number(expression) / 100);
-        updateDisplay();
-    } catch {
-        expression = "Error";
-        updateDisplay();
+function deleteLast() {
+    if (shouldReset || current.textContent === "Error") {
+        current.textContent = "0";
+        shouldReset = false;
+        return;
     }
+
+    current.textContent =
+        current.textContent.length > 1
+        ? current.textContent.slice(0, -1)
+        : "0";
 }
 
-document.addEventListener("keydown", (event) => {
+function percent() {
+    const value = Number(current.textContent);
+    current.textContent = String(value / 100);
+    shouldReset = true;
+}
+
+// Keyboard support
+document.addEventListener("keydown", event => {
     const key = event.key;
 
-    if (/^[0-9.+\-*/]$/.test(key)) {
-        append(key);
+    if (/^[0-9]$/.test(key)) {
+        number(key);
+    } else if (key === ".") {
+        decimal();
+    } else if (["+", "-", "*", "/"].includes(key)) {
+        chooseOperator(key);
     } else if (key === "Enter" || key === "=") {
         calculate();
     } else if (key === "Backspace") {
         deleteLast();
     } else if (key === "Escape") {
-        clearDisplay();
+        clearAll();
     } else if (key === "%") {
-        percentage();
+        percent();
     }
 });
 </script>
